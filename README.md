@@ -1,5 +1,5 @@
 # Meikavo Solutions — company site
-
+.
 The site for Meikavo Solutions, a software and AI consultancy. It grew out of
 Marco's personal portfolio (kept under `draft/`) and is built on **Next.js 16** (App Router), React 19, TypeScript
 and Tailwind CSS v4. Every route is statically prerendered.
