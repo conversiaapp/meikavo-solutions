@@ -22,6 +22,8 @@ const en = {
     close: "Close",
     tagline: "Software & AI consultancy",
     basedIn: "Jakarta, Indonesia — GMT+7",
+    swipe: "Swipe for more",
+    contactLine: "Have a project in mind?",
   },
   nav: {
     home: "Home",
@@ -353,6 +355,8 @@ const id: Dict = {
     close: "Tutup",
     tagline: "Konsultan software & AI",
     basedIn: "Jakarta, Indonesia — WIB",
+    swipe: "Geser untuk lihat lainnya",
+    contactLine: "Punya proyek yang mau dibangun?",
   },
   nav: {
     home: "Beranda",

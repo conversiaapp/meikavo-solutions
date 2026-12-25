@@ -54,7 +54,7 @@ export default async function ModelRegister({
           <thead>
             <tr style={{ borderBottom: "1px solid var(--fg)" }}>
               <th scope="col" className="sounding py-2.5 pr-6 font-medium">{t.models.model}</th>
-              <th scope="col" className="sounding py-2.5 pr-6 font-medium">{t.models.does}</th>
+              <th scope="col" className="sounding hidden py-2.5 pr-6 font-medium sm:table-cell">{t.models.does}</th>
               <th scope="col" className="sounding hidden py-2.5 pr-6 font-medium md:table-cell">{t.models.weights}</th>
               <th scope="col" className="sounding hidden py-2.5 pr-6 font-medium md:table-cell">{t.models.kind}</th>
               <th scope="col" className="sounding py-2.5 text-right font-medium">{t.models.size}</th>
@@ -69,18 +69,18 @@ export default async function ModelRegister({
               >
                 <th
                   scope="row"
-                  className="ui py-3.5 pr-4 align-top text-[0.95rem] font-semibold md:pr-6 md:text-[1rem]"
+                  className="ui py-3 pr-4 align-top text-[0.95rem] font-semibold sm:py-3.5 md:pr-6 md:text-[1rem]"
                   style={{ color: "var(--fg)" }}
                 >
                   {m.title}
                 </th>
-                <td className="py-3.5 pr-4 align-top text-[0.9rem] md:pr-6 md:text-[0.95rem]" style={{ color: "var(--fg-soft)" }}>
+                <td className="hidden py-3.5 pr-4 align-top text-[0.9rem] sm:table-cell md:pr-6 md:text-[0.95rem]" style={{ color: "var(--fg-soft)" }}>
                   {m.tagline}
                 </td>
                 <td className="sounding hidden py-3.5 pr-6 align-top md:table-cell">{m.model}</td>
                 <td className="sounding hidden py-3.5 pr-6 align-top md:table-cell">{t.models.category[m.category] ?? m.category}</td>
                 <td
-                  className="sounding py-3.5 text-right align-top"
+                  className="sounding py-3 text-right align-top sm:py-3.5"
                   style={{ color: "var(--fg)" }}
                 >
                   {m.params}

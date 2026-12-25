@@ -8,6 +8,7 @@ import { getCompanyRegisters } from "@/lib/queries";
 import { TEAM } from "@/lib/team";
 import { getT } from "@/lib/i18n";
 import { lRegister } from "@/lib/localize";
+import RailHint from "@/components/RailHint";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
@@ -78,7 +79,7 @@ export default async function About() {
 
       <section className="mt-24 sm:mt-32" aria-labelledby="principles-heading">
         <SectionHead id="principles-heading" eyebrow={t.about.principlesEyebrow} title={t.about.principlesTitle} />
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="rail grid gap-6 md:grid-cols-2">
           {PRINCIPLES.map((p, i) => (
             <Reveal key={p.title} delay={(i % 2) * 0.1}>
               <div className="lift h-full p-8 sm:p-10" style={{ background: "var(--fill)", borderRadius: 10 }}>
@@ -93,6 +94,7 @@ export default async function About() {
             </Reveal>
           ))}
         </div>
+        <RailHint />
       </section>
 
       <section className="mt-24 sm:mt-32" aria-labelledby="team-heading">

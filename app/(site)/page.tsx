@@ -10,6 +10,7 @@ import { getCompanyRegisters, getSkills } from "@/lib/queries";
 import { entryHref } from "@/lib/registers";
 import { getT } from "@/lib/i18n";
 import { lRegister, lSkill } from "@/lib/localize";
+import RailHint from "@/components/RailHint";
 
 /** The three floating screenshots in the hero, in order. */
 const HERO = ["conversia", "luxquant", "bantoo"];
@@ -67,19 +68,20 @@ export default async function Home() {
           style={{ listStyle: "none", margin: 0, padding: 0, background: "var(--rule)", border: "1px solid var(--rule)", borderRadius: 8 }}
         >
           {services.map((s, i) => (
-            <Reveal as="li" key={s.id} delay={(i % 3) * 0.08} className="group relative bg-[var(--bg)] p-7 transition-colors duration-300 hover:bg-[var(--fill)] sm:p-9">
+            <Reveal as="li" key={s.id} delay={(i % 3) * 0.08} className="group relative flex items-center gap-4 bg-[var(--bg)] px-5 py-4 transition-colors duration-300 hover:bg-[var(--fill)] sm:block sm:p-9">
               <Link href="/services" className="absolute inset-0" aria-label={s.area} />
               <span
                 aria-hidden
-                className="flex h-11 w-11 items-center justify-center rounded-full text-[1.1rem] transition-colors duration-300 group-hover:bg-[var(--accent)]"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[1rem] transition-colors duration-300 group-hover:bg-[var(--accent)] sm:h-11 sm:w-11 sm:text-[1.1rem]"
                 style={{ border: "1px solid var(--rule)", color: "var(--accent-ink)" }}
               >
                 {SERVICE_ICONS[i % SERVICE_ICONS.length]}
               </span>
-              <h3 className="ui mt-6 text-[1.35rem] font-semibold transition-colors duration-300 group-hover:text-[var(--accent-ink)]">
+              <h3 className="ui flex-1 text-[1.1rem] font-semibold transition-colors duration-300 group-hover:text-[var(--accent-ink)] sm:mt-6 sm:text-[1.35rem]">
                 {s.area}
               </h3>
-              <p className="prose mt-3" style={{ fontSize: "1rem" }}>
+              <span aria-hidden className="sm:hidden" style={{ color: "var(--fg-soft)" }}>→</span>
+              <p className="prose mt-3 hidden sm:block" style={{ fontSize: "1rem" }}>
                 {s.detail.split(". ")[0].replace(/\.$/, "")}.
               </p>
             </Reveal>
@@ -96,7 +98,7 @@ export default async function Home() {
           blurb={t.home.workBlurb}
           action={{ href: "/portfolio", label: t.home.seeAll(all.length) }}
         />
-        <div className="grid gap-x-8 gap-y-16 lg:grid-cols-12 lg:gap-y-24">
+        <div className="rail grid gap-x-8 gap-y-16 lg:grid-cols-12 lg:gap-y-24">
           {showcase.map((x, i) => {
             const wide = i % 4 === 0 || i % 4 === 3;
             return (
@@ -111,7 +113,8 @@ export default async function Home() {
             );
           })}
         </div>
-        <Reveal className="mt-16 flex justify-center">
+        <RailHint />
+        <Reveal className="mt-10 flex justify-center sm:mt-16">
           <Pill href="/portfolio" arrow>
             {t.home.viewPortfolio}
           </Pill>

@@ -9,6 +9,7 @@ import { getCompanyRegisters, getSkills, getTech } from "@/lib/queries";
 import { entryHref } from "@/lib/registers";
 import { getT } from "@/lib/i18n";
 import { lArea, lRegister, lSkill } from "@/lib/localize";
+import RailHint from "@/components/RailHint";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
@@ -50,7 +51,7 @@ export default async function ServicesPage() {
           title={t.services.proofTitle}
           blurb={t.services.proofBlurb}
         />
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="rail grid gap-6 md:grid-cols-2">
           {Object.entries(PROOF).map(([service, slugs], i) => (
             <Reveal key={service} delay={(i % 2) * 0.1}>
               <div className="h-full p-7 sm:p-9" style={{ border: "1px solid var(--rule)", borderRadius: 8 }}>
@@ -78,6 +79,7 @@ export default async function ServicesPage() {
             </Reveal>
           ))}
         </div>
+        <RailHint />
       </section>
 
       {/* Process */}
@@ -98,7 +100,7 @@ export default async function ServicesPage() {
           eyebrow={t.services.modelsEyebrow}
           title={t.services.modelsTitle}
         />
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="rail grid gap-6 lg:grid-cols-3">
           {MODELS.map((m, i) => (
             <Reveal key={m.name} delay={i * 0.1}>
               <div
@@ -119,6 +121,7 @@ export default async function ServicesPage() {
             </Reveal>
           ))}
         </div>
+        <RailHint />
       </section>
 
       {/* Stack */}

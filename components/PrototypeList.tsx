@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Entry } from "@/lib/content";
+import RailHint from "./RailHint";
 
 /**
  * Prototypes as a dated rail, newest first. Adapted from the old hackathon
@@ -15,12 +16,13 @@ export default function PrototypeList({
   base?: string;
 }) {
   return (
-    <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+    <>
+    <ol className="rail rail-cards" style={{ listStyle: "none", margin: 0, padding: 0 }}>
       {entries.map((entry) => (
-        <li key={entry.slug} style={{ borderTop: "1px solid var(--rule)" }}>
+        <li key={entry.slug} className="md:[border-top:1px_solid_var(--rule)]">
           <Link
             href={`${base}/${entry.slug}`}
-            className="group grid gap-x-10 gap-y-5 py-8 lg:grid-cols-[5rem_minmax(0,1fr)_minmax(0,18rem)] lg:py-10"
+            className="group grid gap-x-10 gap-y-4 md:py-8 lg:grid-cols-[5rem_minmax(0,1fr)_minmax(0,18rem)] lg:py-10"
           >
             <div className="sounding lg:pt-2" style={{ fontSize: "0.9rem", color: "var(--fg)" }}>
               {entry.year}
@@ -56,7 +58,7 @@ export default function PrototypeList({
 
             {entry.image ? (
               <div
-                className="relative self-start overflow-hidden"
+                className="relative order-first self-start overflow-hidden lg:order-none"
                 style={{ aspectRatio: "16 / 10", background: "var(--fill)" }}
               >
                 <Image
@@ -72,5 +74,7 @@ export default function PrototypeList({
         </li>
       ))}
     </ol>
+    {entries.length > 1 ? <RailHint /> : null}
+    </>
   );
 }

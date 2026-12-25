@@ -7,6 +7,7 @@ import { getCompanyRegisters } from "@/lib/queries";
 import { entryHref } from "@/lib/registers";
 import { getT } from "@/lib/i18n";
 import { lRegister } from "@/lib/localize";
+import RailHint from "@/components/RailHint";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
@@ -59,11 +60,12 @@ export default async function PortfolioPage() {
               {r.blurb}
             </p>
           </Reveal>
-          <div className="grid gap-x-8 gap-y-16 lg:grid-cols-2 lg:gap-y-20">
+          <div className="rail grid gap-x-8 gap-y-16 lg:grid-cols-2 lg:gap-y-20">
             {r.entries.map((e, i) => (
               <ProjectCard key={e.slug} entry={e} href={entryHref(r.id, e.slug)} delay={(i % 2) * 0.1} priority={i < 2} />
             ))}
           </div>
+          {r.entries.length > 1 ? <RailHint /> : null}
         </section>
       ))}
 

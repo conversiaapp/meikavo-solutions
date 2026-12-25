@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Entry } from "@/lib/content";
 import { getT } from "@/lib/i18n";
+import RailHint from "./RailHint";
 
 /**
  * Widths vary by weight of the piece, so the grid reads as a layout rather
@@ -31,7 +32,7 @@ export default async function ClientGrid({
   return (
     <div>
       <ul
-        className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-16"
+        className="rail grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-16"
         style={{ listStyle: "none", margin: 0, padding: 0 }}
       >
         {shipped.map((entry) => {
@@ -91,6 +92,7 @@ export default async function ClientGrid({
           );
         })}
       </ul>
+      {shipped.length > 1 ? <RailHint /> : null}
 
       {inProgress.length ? (
         <div className="mt-16">
@@ -101,15 +103,14 @@ export default async function ClientGrid({
             {t.card.workshop}
           </h3>
           <ul
-            className="grid gap-x-14 md:grid-cols-2"
+            className="rail rail-cards grid gap-x-14 md:grid-cols-2"
             style={{ listStyle: "none", margin: 0, padding: 0 }}
           >
             {inProgress.map((entry) => (
               <li key={entry.slug}>
                 <Link
                   href={`${base}/${entry.slug}`}
-                  className="group block py-6"
-                  style={{ borderBottom: "1px solid var(--rule)" }}
+                  className="group block md:py-6 md:[border-bottom:1px_solid_var(--rule)]"
                 >
                   <div className="flex items-baseline justify-between gap-5">
                     <h4 className="ui text-[1.2rem] font-semibold transition-colors duration-300 group-hover:text-[var(--accent-ink)]">
@@ -125,6 +126,7 @@ export default async function ClientGrid({
               </li>
             ))}
           </ul>
+          {inProgress.length > 1 ? <RailHint /> : null}
         </div>
       ) : null}
     </div>

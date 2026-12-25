@@ -41,22 +41,39 @@ export default function SiteHeader() {
     };
   }, [open]);
 
+  // Close the sheet if the window grows past the phone layout.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => mq.matches && setOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Solid while the menu is open, so the sheet and the bar read as one surface.
+  const solid = open || lifted;
+
   return (
+    <>
+    {/* Fixed rather than sticky: iOS Safari drops sticky positioning when the
+        page clips its horizontal overflow. The spacer keeps the bar's height
+        in the flow so nothing slides under it. */}
+    <div aria-hidden className="h-16 lg:h-[5.5rem]" />
     <header
-      className="sticky top-0 z-40 transition-colors duration-300"
+      className="fixed inset-x-0 top-0 z-40 transition-colors duration-300"
       style={{
-        background: lifted ? "color-mix(in srgb, var(--bg) 88%, transparent)" : "transparent",
-        backdropFilter: lifted ? "blur(10px)" : "none",
-        borderBottom: `1px solid ${lifted ? "var(--rule)" : "transparent"}`,
+        background: open ? "var(--bg)" : solid ? "color-mix(in srgb, var(--bg) 88%, transparent)" : "transparent",
+        backdropFilter: solid && !open ? "blur(10px)" : "none",
+        WebkitBackdropFilter: solid && !open ? "blur(10px)" : "none",
+        borderBottom: `1px solid ${solid ? "var(--rule)" : "transparent"}`,
       }}
     >
-      <div className="shell flex items-center justify-between gap-3 py-3.5 lg:gap-6 lg:py-5">
+      <div className="shell flex h-16 items-center justify-between gap-3 lg:h-[5.5rem] lg:gap-6">
         <Link
           href="/"
           aria-label={t.common.homeAria}
@@ -95,7 +112,7 @@ export default function SiteHeader() {
         <ThemeToggle />
         <button
           type="button"
-          className="ui flex h-[38px] items-center gap-2 px-1 text-[0.875rem]"
+          className="ui -mr-2 flex h-11 min-w-11 items-center justify-center gap-2 px-2 text-[0.875rem]"
           aria-expanded={open}
           aria-label={open ? t.common.close : t.common.menu}
           aria-controls="mobile-nav"
@@ -128,37 +145,55 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile sheet */}
-      <div
-        id="mobile-nav"
-        hidden={!open}
-        className="lg:hidden"
-        style={{
-          borderTop: "1px solid var(--rule)",
-          background: "var(--bg)",
-          maxHeight: "calc(100dvh - 4rem)",
-          overflowY: "auto",
-        }}
-      >
-        <nav className="px-5 py-3 sm:px-8" aria-label={t.common.sectionsAria}>
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="ui block py-3.5 text-[1.35rem] font-medium"
-              style={{ borderBottom: "1px solid var(--rule)" }}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <div className="mt-6 mb-4" onClick={() => setOpen(false)}>
-            <Pill href="/contact" arrow>
-              {t.common.startProject}
-            </Pill>
+      {/* Mobile sheet — fills the screen below the bar. */}
+      {open ? (
+        <div
+          id="mobile-nav"
+          className="sheet-in fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto lg:hidden"
+          style={{ background: "var(--bg)", overscrollBehavior: "contain" }}
+        >
+          <nav className="shell flex-1 pt-4" aria-label={t.common.sectionsAria}>
+            <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              {nav.map((item, i) => (
+                <li key={item.href} style={{ borderBottom: "1px solid var(--rule)" }}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active(item.href) ? "page" : undefined}
+                    className="group flex items-baseline gap-4 py-4"
+                  >
+                    <span className="sounding w-6 shrink-0" style={{ color: "var(--accent-ink)" }}>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "var(--font-logo), var(--font-display)",
+                        fontWeight: 600,
+                        fontSize: "clamp(2rem, 9vw, 2.75rem)",
+                        letterSpacing: "-0.04em",
+                        lineHeight: 1,
+                        color: active(item.href) ? "var(--accent-ink)" : "var(--fg)",
+                      }}
+                    >
+                      {item.label}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div className="shell pt-8" style={{ paddingBottom: "max(2rem, env(safe-area-inset-bottom))" }}>
+            <p className="prose" style={{ fontSize: "1rem" }}>{t.common.contactLine}</p>
+            <div className="mt-4" onClick={() => setOpen(false)}>
+              <Pill href="/contact" arrow filled>
+                {t.common.startProject}
+              </Pill>
+            </div>
+            <p className="sounding mt-8">{t.common.basedIn}</p>
           </div>
-        </nav>
-      </div>
+        </div>
+      ) : null}
     </header>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import { Reveal } from "./motion";
+import RailHint from "./RailHint";
 
 /**
  * What we do, numbered. Two columns of records rather than icon cards — the
@@ -10,8 +11,9 @@ export default function ServiceList({
   services: { id: number | string; area: string; detail: string }[];
 }) {
   return (
+    <>
     <ol
-      className="grid gap-x-16 md:grid-cols-2"
+      className="rail rail-cards grid gap-x-16 md:grid-cols-2"
       style={{ listStyle: "none", margin: 0, padding: 0 }}
     >
       {services.map((s, i) => (
@@ -19,7 +21,7 @@ export default function ServiceList({
           as="li"
           key={s.id}
           delay={(i % 2) * 0.1}
-          className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 border-t border-[var(--rule)] py-9"
+          className="group grid grid-cols-1 gap-y-3 md:grid-cols-[3rem_minmax(0,1fr)] md:gap-x-4 md:border-t md:border-[var(--rule)] md:py-9"
         >
           <span
             className="sounding pt-1.5"
@@ -36,5 +38,7 @@ export default function ServiceList({
         </Reveal>
       ))}
     </ol>
+    <RailHint />
+    </>
   );
 }

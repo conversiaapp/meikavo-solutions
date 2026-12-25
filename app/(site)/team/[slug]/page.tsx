@@ -16,6 +16,7 @@ import { getCareer, getMemberRegisters, getModels, getRecognition } from "@/lib/
 import type { Entry, Model, Register } from "@/lib/content";
 import { getT, type Dict } from "@/lib/i18n";
 import { lCareer, lMember, lModel, lRecognition, lRegister } from "@/lib/localize";
+import RailHint from "@/components/RailHint";
 
 export function generateStaticParams() {
   return TEAM.map((m) => ({ slug: m.slug }));
@@ -42,7 +43,7 @@ const display = {
 function Portrait({ member, t }: { member: Member; t: Dict }) {
   return (
     <div
-      className="relative aspect-[4/5] w-full overflow-hidden"
+      className="relative aspect-square w-full max-w-[17rem] overflow-hidden sm:max-w-[20rem] lg:aspect-[4/5] lg:max-w-none"
       style={{ background: member.portrait ? "var(--disc)" : "var(--fill)", border: "1px solid var(--rule)", borderRadius: 12 }}
     >
       {member.portrait ? (
@@ -77,7 +78,7 @@ function StaticRegister({ register, base, t }: { register: Register; base: strin
   return (
     <div className="pt-16 first:pt-0 sm:pt-20">
       <RegisterHeading register={register} count={t.member.count(e.length, research ? "paper" : "project")} />
-      <div className={`grid gap-x-8 gap-y-14 ${e.length > 1 ? "md:grid-cols-2" : ""}`}>
+      <div className={`grid gap-x-8 gap-y-14 ${e.length > 1 ? "rail md:grid-cols-2" : ""}`}>
         {e.map((entry, i) => (
           <ProjectCard
             key={entry.slug}
@@ -89,6 +90,7 @@ function StaticRegister({ register, base, t }: { register: Register; base: strin
           />
         ))}
       </div>
+      {e.length > 1 ? <RailHint /> : null}
     </div>
   );
 }
@@ -97,7 +99,7 @@ function ExperienceList({ items }: { items: Experience[] }) {
   return (
     <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
       {items.map((job, i) => (
-        <Reveal as="li" key={job.role + job.org} delay={i * 0.05} className="grid gap-x-12 gap-y-3 border-t border-[var(--rule)] py-8 lg:grid-cols-[8rem_minmax(0,22rem)_minmax(0,1fr)]">
+        <Reveal as="li" key={job.role + job.org} delay={i * 0.05} className="grid gap-x-12 gap-y-2 border-t border-[var(--rule)] py-6 sm:gap-y-3 sm:py-8 lg:grid-cols-[8rem_minmax(0,22rem)_minmax(0,1fr)]">
           <div className="sounding lg:pt-1.5" style={{ fontSize: "0.9rem", color: "var(--fg)" }}>
             {job.year}
           </div>
@@ -236,9 +238,9 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
       {member.focus.length ? (
         <section className="shell mt-24 sm:mt-32" aria-labelledby="focus-heading">
           <SectionHead id="focus-heading" eyebrow={t.member.focusEyebrow} title={t.member.focusTitle(member.short)} />
-          <div className="grid gap-x-16 md:grid-cols-2">
+          <div className="rail rail-cards grid gap-x-16 md:grid-cols-2">
             {member.focus.map((s, i) => (
-              <Reveal key={s.area} delay={(i % 2) * 0.1} className="py-7" >
+              <Reveal key={s.area} delay={(i % 2) * 0.1} className="md:py-7" >
                 <div style={{ borderTop: "1px solid var(--rule)", paddingTop: "1.75rem" }}>
                   <h3 className="ui text-[1.4rem] font-semibold">{s.area}</h3>
                   <p className="prose mt-3" style={{ maxWidth: "50ch", fontSize: "1.02rem" }}>
@@ -248,6 +250,7 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
               </Reveal>
             ))}
           </div>
+          <RailHint />
           {member.skills.length ? (
             <Reveal className="mt-10">
               <ul className="flex flex-wrap gap-2.5" style={{ listStyle: "none", margin: 0, padding: 0 }}>

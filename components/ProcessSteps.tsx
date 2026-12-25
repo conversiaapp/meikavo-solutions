@@ -1,5 +1,6 @@
 import { Reveal } from "./motion";
 import { getT } from "@/lib/i18n";
+import RailHint from "./RailHint";
 
 /**
  * How an engagement runs. Four steps on one rail, so the sequence reads left
@@ -10,8 +11,9 @@ export default async function ProcessSteps() {
   const { t } = await getT();
   const STEPS = t.steps.items;
   return (
+    <>
     <ol
-      className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
+      className="rail rail-narrow grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
       style={{ listStyle: "none", margin: 0, padding: 0 }}
     >
       {STEPS.map((step, i) => (
@@ -36,5 +38,7 @@ export default async function ProcessSteps() {
         </Reveal>
       ))}
     </ol>
+    <RailHint />
+    </>
   );
 }
