@@ -1,6 +1,7 @@
 import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 
 /**
  * A single SQLite file inside the project — data/portfolio.db.
@@ -12,14 +13,27 @@ import path from "node:path";
  */
 
 const DATA_DIR = path.join(process.cwd(), "data");
-const DB_PATH = path.join(DATA_DIR, "portfolio.db");
+const BUNDLED_DB = path.join(DATA_DIR, "portfolio.db");
+
+/**
+ * Serverless hosts (Vercel) mount the project read-only, and SQLite needs to
+ * write even to open in WAL mode. There, each instance copies the committed
+ * database to /tmp and works on that copy. Admin edits made on such a host
+ * last only as long as the instance — edit content locally and commit the DB.
+ */
+const READ_ONLY_HOST = Boolean(process.env.VERCEL);
+const DB_PATH = READ_ONLY_HOST ? path.join(os.tmpdir(), "meikavo-portfolio.db") : BUNDLED_DB;
 
 let instance: Database.Database | null = null;
 
 export function db(): Database.Database {
   if (instance) return instance;
 
-  fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (READ_ONLY_HOST) {
+    if (!fs.existsSync(DB_PATH) && fs.existsSync(BUNDLED_DB)) fs.copyFileSync(BUNDLED_DB, DB_PATH);
+  } else {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
   const database = new Database(DB_PATH);
   database.pragma("journal_mode = WAL");
   database.pragma("foreign_keys = ON");
