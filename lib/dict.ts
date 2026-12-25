@@ -328,6 +328,14 @@ const en = {
     title: "No page here",
     body: "This page does not exist — or it moved when the site was rebuilt. One of these will get you where you were going.",
   },
+  error: {
+    eyebrow: "Something broke",
+    title: "This page tripped over itself",
+    body: "An error stopped this page from loading. It is on our side, not yours — try again, and if it keeps happening, let us know.",
+    retry: "Try again",
+    home: "Back to home",
+    code: "Error reference",
+  },
 };
 
 export type Dict = typeof en;
@@ -649,6 +657,14 @@ const id: Dict = {
   notFound: {
     title: "Halaman tidak ditemukan",
     body: "Halaman ini tidak ada — atau sudah pindah saat situs dibangun ulang. Salah satu tautan ini akan membawa Anda ke tujuan.",
+  },
+  error: {
+    eyebrow: "Terjadi kendala",
+    title: "Halaman ini gagal dimuat",
+    body: "Ada galat yang membuat halaman ini tidak bisa tampil. Masalahnya ada di sisi kami, bukan Anda — coba lagi, dan kabari kami kalau terus terjadi.",
+    retry: "Coba lagi",
+    home: "Kembali ke beranda",
+    code: "Kode galat",
   },
 };
 

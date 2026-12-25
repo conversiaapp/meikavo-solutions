@@ -67,6 +67,13 @@
     scroll-behavior: smooth;
   }
 
+  /* Decorative glows and marquees must never widen the page on a phone.
+     clip, unlike hidden, leaves position: sticky working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     margin: 0;
     background-color: var(--bg);

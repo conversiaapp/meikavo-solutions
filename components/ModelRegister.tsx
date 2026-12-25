@@ -46,8 +46,7 @@ export default async function ModelRegister({
 
       <div className="mt-14 overflow-x-auto">
         <table
-          className="w-full border-collapse text-left"
-          style={{ minWidth: "40rem" }}
+          className="w-full border-collapse text-left md:min-w-[40rem]"
         >
           <caption className="sounding pb-4 text-left">
             {t.models.note}
@@ -56,8 +55,8 @@ export default async function ModelRegister({
             <tr style={{ borderBottom: "1px solid var(--fg)" }}>
               <th scope="col" className="sounding py-2.5 pr-6 font-medium">{t.models.model}</th>
               <th scope="col" className="sounding py-2.5 pr-6 font-medium">{t.models.does}</th>
-              <th scope="col" className="sounding py-2.5 pr-6 font-medium">{t.models.weights}</th>
-              <th scope="col" className="sounding py-2.5 pr-6 font-medium">{t.models.kind}</th>
+              <th scope="col" className="sounding hidden py-2.5 pr-6 font-medium md:table-cell">{t.models.weights}</th>
+              <th scope="col" className="sounding hidden py-2.5 pr-6 font-medium md:table-cell">{t.models.kind}</th>
               <th scope="col" className="sounding py-2.5 text-right font-medium">{t.models.size}</th>
             </tr>
           </thead>
@@ -70,16 +69,16 @@ export default async function ModelRegister({
               >
                 <th
                   scope="row"
-                  className="ui py-3.5 pr-6 align-top text-[1rem] font-semibold"
+                  className="ui py-3.5 pr-4 align-top text-[0.95rem] font-semibold md:pr-6 md:text-[1rem]"
                   style={{ color: "var(--fg)" }}
                 >
                   {m.title}
                 </th>
-                <td className="py-3.5 pr-6 align-top text-[0.95rem]" style={{ color: "var(--fg-soft)" }}>
+                <td className="py-3.5 pr-4 align-top text-[0.9rem] md:pr-6 md:text-[0.95rem]" style={{ color: "var(--fg-soft)" }}>
                   {m.tagline}
                 </td>
-                <td className="sounding py-3.5 pr-6 align-top">{m.model}</td>
-                <td className="sounding py-3.5 pr-6 align-top">{t.models.category[m.category] ?? m.category}</td>
+                <td className="sounding hidden py-3.5 pr-6 align-top md:table-cell">{m.model}</td>
+                <td className="sounding hidden py-3.5 pr-6 align-top md:table-cell">{t.models.category[m.category] ?? m.category}</td>
                 <td
                   className="sounding py-3.5 text-right align-top"
                   style={{ color: "var(--fg)" }}

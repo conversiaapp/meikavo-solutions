@@ -56,13 +56,19 @@ export default function SiteHeader() {
         borderBottom: `1px solid ${lifted ? "var(--rule)" : "transparent"}`,
       }}
     >
-      <div className="shell flex items-center justify-between gap-6 py-5">
+      <div className="shell flex items-center justify-between gap-3 py-3.5 lg:gap-6 lg:py-5">
         <Link
           href="/"
           aria-label={t.common.homeAria}
           onClick={() => setOpen(false)}
         >
-          <Logo size="lg" />
+          {/* Smaller on phones, so the toggles and menu fit beside it. */}
+          <span className="lg:hidden">
+            <Logo size="md" />
+          </span>
+          <span className="hidden lg:inline">
+            <Logo size="lg" />
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label={t.common.sectionsAria}>
@@ -84,13 +90,14 @@ export default function SiteHeader() {
           </Pill>
         </nav>
 
-        <div className="flex items-center gap-3 lg:hidden">
-        <LangToggle />
+        <div className="flex items-center gap-2 sm:gap-3 lg:hidden">
+        <LangToggle compact />
         <ThemeToggle />
         <button
           type="button"
-          className="ui flex items-center gap-2 text-[0.875rem]"
+          className="ui flex h-[38px] items-center gap-2 px-1 text-[0.875rem]"
           aria-expanded={open}
+          aria-label={open ? t.common.close : t.common.menu}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
         >
@@ -116,7 +123,7 @@ export default function SiteHeader() {
               }}
             />
           </span>
-          {open ? t.common.close : t.common.menu}
+          <span className="hidden sm:inline">{open ? t.common.close : t.common.menu}</span>
         </button>
         </div>
       </div>

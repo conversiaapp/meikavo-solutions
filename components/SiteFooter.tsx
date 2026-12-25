@@ -60,9 +60,9 @@ export default async function SiteFooter() {
       style={{ background: "var(--bg-deep)", borderTop: "1px solid var(--rule)" }}
     >
       <div className="shell py-16 sm:py-20">
-        <div className="grid gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,0.6fr))]">
-          {/* The ask */}
-          <div>
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,0.6fr))] lg:gap-x-12 lg:gap-y-14">
+          {/* The ask — full width on phones, the link columns pair up below it. */}
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Logo descriptor />
             <p
               className="expanded mt-8"
@@ -86,7 +86,7 @@ export default async function SiteFooter() {
         </div>
 
         <div
-          className="sounding mt-16 flex flex-col gap-2 pt-6 sm:flex-row sm:items-center sm:justify-between"
+          className="sounding mt-12 flex flex-col gap-2 pt-6 sm:mt-16 sm:flex-row sm:items-center sm:justify-between"
           style={{ borderTop: "1px solid var(--rule)" }}
         >
           <span>© {new Date().getFullYear()} Meikavo Solutions — {t.common.basedIn}</span>
