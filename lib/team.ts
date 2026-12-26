@@ -278,10 +278,10 @@ export const TEAM: Member[] = [
     slug: "marco",
     name: "Marco Davincent Dermawan",
     short: "Marco",
-    role: "Founder · Principal engineer",
-    line: "Leads product and engineering — the research, the interface, the API behind it, and the conversation with whoever is paying for it.",
+    role: "Product & full-stack engineer",
+    line: "Works across product and engineering — the research, the interface, the API behind it, and the conversation with whoever is paying for it.",
     bio: [
-      "Marco started Meikavo after years of building systems that had to work on the day — competition platforms and intake systems for hundreds of people, with no second attempt. That turned into client sites, and then into the company's own products, Conversia and Bantoo.",
+      "Marco came to Meikavo after years of building systems that had to work on the day — competition platforms and intake systems for hundreds of people, with no second attempt. That turned into client sites, and then into the company's own products, Conversia and Bantoo.",
       "Before Meikavo he worked in Strategic Information Technology at BCA Group on an OCR platform that turned paper processes into structured data, and led a competition team of 261 members at UREEKA BINUS.",
       "The common thread is wayfinding. Nearly everything he builds exists to get someone from where they are to the thing they were actually looking for.",
     ],

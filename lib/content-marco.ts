@@ -40,7 +40,7 @@ export const marcoPlatforms: Entry[] = [
       "Position sizing is stated explicitly, as a percentage of portfolio or a fixed dollar amount, because the difference between those two is the difference between a bad week and a blown account.",
     ],
     year: "2024 — now",
-    role: "Founder, full-stack",
+    role: "Full-stack developer",
     status: "Live",
     stack: ["React", "Next.js", "Node.js", "MongoDB", "Exchange APIs"],
     image: "/work/cryptobot-site.png",

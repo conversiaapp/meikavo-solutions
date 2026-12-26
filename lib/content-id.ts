@@ -364,7 +364,7 @@ export const entryId: Record<string, EntryId> = {
       "Ukuran posisi dinyatakan secara eksplisit, sebagai persentase portofolio atau nominal dolar tetap, karena perbedaan keduanya adalah perbedaan antara minggu yang buruk dan akun yang habis.",
     ],
     year: "2024 — sekarang",
-    role: "Founder, full-stack",
+    role: "Full-stack developer",
     facts: [
       { term: "Exchange", detail: "Binance, Bybit, dan Bitget — spot dan futures" },
       { term: "Strategi", detail: "Trailing stop SL Plus; TP Levels dengan persentase preset atau custom" },

@@ -10,10 +10,10 @@ type MemberId = Partial<
 
 export const teamId: Record<string, MemberId> = {
   marco: {
-    role: "Founder · Principal engineer",
-    line: "Memimpin produk dan engineering — riset, antarmuka, API di baliknya, hingga diskusi dengan pihak yang membiayainya.",
+    role: "Product & full-stack engineer",
+    line: "Bekerja di sisi produk dan engineering — riset, antarmuka, API di baliknya, hingga diskusi dengan pihak yang membiayainya.",
     bio: [
-      "Marco mendirikan Meikavo setelah bertahun-tahun membangun sistem yang harus berjalan tepat di hari-H — platform kompetisi dan sistem pendaftaran untuk ratusan orang, tanpa kesempatan kedua. Dari situ lahir proyek-proyek klien, lalu produk milik perusahaan sendiri, Conversia dan Bantoo.",
+      "Marco bergabung di Meikavo setelah bertahun-tahun membangun sistem yang harus berjalan tepat di hari-H — platform kompetisi dan sistem pendaftaran untuk ratusan orang, tanpa kesempatan kedua. Dari situ lahir proyek-proyek klien, lalu produk milik perusahaan sendiri, Conversia dan Bantoo.",
       "Sebelum Meikavo, ia bekerja di Strategic Information Technology BCA Group pada platform OCR yang mengubah proses berbasis kertas menjadi data terstruktur, serta memimpin tim kompetisi beranggotakan 261 orang di UREEKA BINUS.",
       "Benang merahnya adalah wayfinding. Hampir semua yang ia bangun bertujuan mengantar seseorang dari tempatnya sekarang ke hal yang sebenarnya ia cari.",
     ],
