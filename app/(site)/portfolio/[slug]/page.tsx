@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { entry } = found;
   return {
     title: t.caseStudy.metaTitle(entry.name),
+    alternates: { canonical: `/portfolio/${entry.slug}` },
     description: entry.line,
     openGraph: {
       title: `${entry.name} — Meikavo Solutions`,

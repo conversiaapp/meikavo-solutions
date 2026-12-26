@@ -11,7 +11,7 @@ import RailHint from "@/components/RailHint";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t.nav.portfolio, description: t.portfolio.metaDescription };
+  return { title: t.nav.portfolio, description: t.portfolio.metaDescription, alternates: { canonical: "/portfolio" } };
 }
 
 export default async function PortfolioPage() {

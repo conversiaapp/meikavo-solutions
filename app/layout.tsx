@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Sora } from "next/font/google";
 import "./globals.css";
 import { getT, getLang } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * The root layout is deliberately bare: the document shell, the theme, and
@@ -17,7 +18,6 @@ const sora = Sora({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getT();

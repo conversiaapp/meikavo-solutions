@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
@@ -11,6 +12,8 @@ import { entryHref } from "@/lib/registers";
 import { getT } from "@/lib/i18n";
 import { lRegister, lSkill } from "@/lib/localize";
 import RailHint from "@/components/RailHint";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** The three floating screenshots in the hero, in order. */
 const HERO = ["conversia", "luxquant", "bantoo"];

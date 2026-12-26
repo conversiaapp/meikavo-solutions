@@ -12,7 +12,7 @@ import RailHint from "@/components/RailHint";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t.nav.about, description: t.about.metaDescription };
+  return { title: t.nav.about, description: t.about.metaDescription, alternates: { canonical: "/about" } };
 }
 
 export default async function About() {

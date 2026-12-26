@@ -5,7 +5,7 @@ import { getT, type Dict } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t.nav.contact, description: t.contact.metaDescription };
+  return { title: t.nav.contact, description: t.contact.metaDescription, alternates: { canonical: "/contact" } };
 }
 
 function routesFor(profile: { email: string }, t: Dict) {

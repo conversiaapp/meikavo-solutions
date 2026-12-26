@@ -45,6 +45,7 @@ export async function generateMetadata({
   if (!found || !member) return {};
   return {
     title: `${found.entry.name} — ${member.short}`,
+    alternates: { canonical: `/team/${slug}/${project}` },
     description: found.entry.line,
     openGraph: {
       title: `${found.entry.name} — ${member.name}`,

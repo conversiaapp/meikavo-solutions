@@ -8,7 +8,7 @@ import { getT } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t.nav.team, description: t.team.metaDescription };
+  return { title: t.nav.team, description: t.team.metaDescription, alternates: { canonical: "/team" } };
 }
 
 export default async function TeamPage() {

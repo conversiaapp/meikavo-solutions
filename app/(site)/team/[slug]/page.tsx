@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = lMember(base, lang);
   return {
     title: m.name,
+    alternates: { canonical: `/team/${m.slug}` },
     description: m.pending ? t.member.metaPending(m.name) : t.member.metaDescription(m.name, m.role, m.line),
   };
 }
